@@ -1,0 +1,6 @@
+# 비밀값
+*secret*.yaml
+.env
+
+# kubeconfig
+kubeconfig*
