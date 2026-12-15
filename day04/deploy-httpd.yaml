@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-httpd
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: httpd          # ① Deployment가 자기 Pod를 찾는 조건
+  template:
+    metadata:
+      labels:
+        app: httpd        # ② Pod에 붙는 레이블 (①과 같아야 함)
+    spec:
+      containers:
+      - name: httpd
+        image: httpd:2.4
+        ports:
+        - containerPort: 80
